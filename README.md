@@ -1,4 +1,12 @@
-# Adi — AI Security Workbench for the Terminal
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.svg">
+  <img alt="Adi — AI security workbench for the terminal" src=".github/assets/banner-dark.svg" width="100%">
+</picture>
+
+<p align="center">
+  <a href="https://github.com/alanqoudif">Faisal Al Anqoudi</a>
+</p>
 
 Adi is an AI-assisted cybersecurity workbench for **authorized** testing:
 CTFs, university labs, intentionally vulnerable applications, internal
