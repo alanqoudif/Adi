@@ -77,18 +77,16 @@ automation.
 - Not for testing systems you do not own or are not authorized to test.
   See [docs/safety-model.md](docs/safety-model.md).
 
-## Status: Phase 4 of 6
+## Status: Core v1 complete (all 6 phases) + Product Shell
 
-This repository implements **Phases 1–4**: assessment persistence, scope
-enforcement, isolated tool execution, an LLM-driven agent loop, and now a
-full HTTP/web-discovery subsystem — Adi can start from just a root URL and
-autonomously discover links, forms, parameters, technologies, and API
-endpoints (via its own HTTP/HTML crawl, content-discovery tools, and —
-when Playwright is installed — real browser network capture), all folded
-into one canonical Endpoint/Parameter/Session model regardless of which
-mechanism found them. See [docs/agent-loop.md](docs/agent-loop.md) and
-[docs/web-discovery.md](docs/web-discovery.md) for details and exact
-current limitations.
+All six Core phases are implemented and tested: assessment persistence,
+scope enforcement, isolated tool execution, an LLM-driven agent loop, web
+discovery, a validation engine with evidence and reports, source
+intelligence, and capability-first tool intelligence. The interactive
+Product Shell (plain shell and Textual TUI) is built on top of that Core.
+Latest full run: **309 passed, 1 skipped** (the skip is the
+Playwright/browser gate, which depends on the environment). Released as
+[v0.1.0](https://github.com/alanqoudif/Adi/releases/tag/v0.1.0).
 
 | Phase | Scope | Status |
 |---|---|---|
@@ -96,8 +94,13 @@ current limitations.
 | 2 | Agent loop: LLM abstraction, planner, typed actions, context builder, hypothesis engine, loop prevention | ✅ done |
 | 3 | Web capabilities: HTTP workspace, HTML/JS discovery, whatweb/ffuf/feroxbuster/nuclei, Playwright, rate limiting | ✅ done |
 | 4 | Validation engine: evidence store, finding verifier, critic, positive controls, CLI inspection, persistent reports and teach mode | ✅ done |
-| 5 | Source intelligence: repo indexing, Semgrep/Gitleaks/Trivy, source↔runtime correlation | not started |
-| 6 | Tool expansion: Hydra, SMB/LDAP, packet/TLS tools | not started |
+| 5 | Source intelligence: repo indexing, Semgrep, secrets and dependencies, source↔runtime correlation | ✅ done ([acceptance](docs/phase5-acceptance.md)) |
+| 6 | Tool intelligence: capability resolver, controlled Kali tool layer, auth/LDAP/TLS/packet tools | ✅ done ([acceptance](docs/phase6-acceptance.md)) |
+| — | Product Shell: interactive shell, Textual TUI, model providers, privacy routing, sessions | ✅ done ([status](docs/product-implementation-status.md)) |
+
+See [docs/agent-loop.md](docs/agent-loop.md) and
+[docs/web-discovery.md](docs/web-discovery.md) for details and exact
+current limitations.
 
 ## Installation
 
@@ -176,7 +179,7 @@ severity, false positives, critic, evidence trace, deduplication, persisted budg
 resume, report regeneration and the autonomous local lab. Playwright's package was
 installed, but Chromium's CDN download timed out repeatedly; the existing browser test
 remains skipped. Docker image/daemon availability and configured real-model access
-are environment-dependent. Phase 5 has not begun.
+are environment-dependent.
 
 Implemented validators: object/function authorization, anonymous authentication,
 cookie Secure/HttpOnly, logout behavior, security headers, CORS reflection and verbose
@@ -203,8 +206,9 @@ ruff check .
 
 ## Roadmap
 
-See the phase table above and `docs/architecture.md`. Phases 1–4 are implemented.
-Source intelligence (Phase 5) and tool expansion (Phase 6) remain unstarted.
+See the phase table above and `docs/architecture.md`. All six Core phases and the
+Product Shell are implemented; open work is tracked in
+[docs/product-implementation-status.md](docs/product-implementation-status.md).
 
 ### Phase 5: source code intelligence
 
@@ -217,7 +221,6 @@ Source alerts and affected dependencies never automatically become runtime explo
 Run `.venv/bin/python examples/phase5_smoke.py` for the real loopback FastAPI/Semgrep
 acceptance demo with a scripted planner/critic. See [Phase 5 acceptance](docs/phase5-acceptance.md)
 for exact commands, tool availability, fixture provenance, safety limits and source-enriched reports.
-Phase 6 has not started.
 
 ## Core v1: capability-first tool intelligence (Phase 6)
 
